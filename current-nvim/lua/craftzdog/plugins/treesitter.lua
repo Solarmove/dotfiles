@@ -82,18 +82,10 @@ vim.filetype.add({
 })
 vim.treesitter.language.register("markdown", "mdx")
 
-local treesitter_group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true })
-vim.api.nvim_create_autocmd("FileType", {
-	group = treesitter_group,
-	callback = function(ev)
-		local lang = vim.treesitter.language.get_lang(ev.match)
-		if not lang or not vim.treesitter.language.add(lang) then
-			return
-		end
-
-		vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-	end,
-})
+-- Indentation: deliberately NOT using nvim-treesitter's experimental indentexpr.
+-- It put the cursor at column 0 after `{`/`(` in TS/JS and under-indented Lua,
+-- so Enter landed at the wrong place. Neovim's bundled filetype indent scripts
+-- (plus autoindent/smartindent) behave correctly.
 
 -- Hook
 local hooks = function(ev)
