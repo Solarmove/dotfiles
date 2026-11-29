@@ -23,9 +23,12 @@ vim.api.nvim_create_autocmd("StdinReadPre", {
 	end,
 })
 
+-- `nested` is required: without it, buffers opened by the restored session do not
+-- trigger BufRead/FileType, so they get no filetype, Treesitter or LSP attach.
 vim.api.nvim_create_autocmd("VimEnter", {
 	group = group,
 	once = true,
+	nested = true,
 	callback = function()
 		if vim.bo.filetype == "gitcommit" or vim.bo.filetype == "gitrebase" then
 			persistence.stop()
