@@ -100,6 +100,7 @@ require("lualine").setup({
 			},
 		},
 		lualine_x = {
+			lualine_utils.capslock(),
 			lualine_utils.macro_recording(),
 			{
 				"diagnostics",

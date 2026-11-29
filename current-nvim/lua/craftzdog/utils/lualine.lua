@@ -247,4 +247,63 @@ function M.macro_recording(opts)
 	}
 end
 
+--- Shows an indicator while Caps Lock is on.
+--- Neovim has no API for this, so on Linux the state is read from the keyboard
+--- LEDs in /sys/class/leds (works on X11 and Wayland). A cheap timer refreshes
+--- the statusline only when the state changes. Does nothing where no such LED
+--- exists (e.g. macOS), and ssh sessions show the remote machine's state.
+---@param opts? {icon?:string, color?:table|fun():table}
+function M.capslock(opts)
+	opts = vim.tbl_extend("force", {
+		icon = "󰪛 CAPS",
+		color = function()
+			return { fg = Snacks.util.color("DiagnosticWarn"), gui = "bold" }
+		end,
+	}, opts or {})
+
+	local function is_on()
+		for _, led in ipairs(vim.fn.glob("/sys/class/leds/*::capslock/brightness", false, true)) do
+			local f = io.open(led, "r")
+			if f then
+				local v = f:read("*l")
+				f:close()
+				if v and tonumber(v) and tonumber(v) > 0 then
+					return true
+				end
+			end
+		end
+		return false
+	end
+
+	local last = false
+	local timer = vim.uv.new_timer()
+	if timer then
+		timer:start(
+			300,
+			300,
+			vim.schedule_wrap(function()
+				local now = is_on()
+				if now ~= last then
+					last = now
+					local ok, lualine = pcall(require, "lualine")
+					if ok then
+						lualine.refresh({ place = { "statusline" } })
+					end
+				end
+			end)
+		)
+	end
+
+	return {
+		function()
+			return opts.icon
+		end,
+		cond = function()
+			last = is_on()
+			return last
+		end,
+		color = opts.color,
+	}
+end
+
 return M
