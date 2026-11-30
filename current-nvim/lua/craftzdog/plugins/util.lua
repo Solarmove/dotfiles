@@ -2,9 +2,7 @@
 require("oil").setup({
 	columns = {
 		"icon",
-		{ "permissions", highlight = "Type" },
 		{ "size", highlight = "String" },
-		{ "mtime", highlight = "Keyword" },
 	},
 	keymaps = {
 		["h"] = { "actions.parent", mode = "n" },
