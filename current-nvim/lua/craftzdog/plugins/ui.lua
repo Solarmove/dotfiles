@@ -2,11 +2,34 @@ local icons = Craftzdog.icons
 local lualine_utils = require("craftzdog.utils.lualine")
 local lazygit_utils = require("craftzdog.utils.lazygit")
 
-require("solarized-osaka").setup({
-	style = "vivid",
-	transparent = true,
+require("kanagawa").setup({
+	compile = false,
+	transparent = true, -- фон берётся из терминала (WezTerm/Ghostty: Kanagawa Dragon)
+	theme = "dragon",
+	background = { dark = "dragon", light = "lotus" },
+	colors = {
+		theme = {
+			all = {
+				ui = { bg_gutter = "none" }, -- без отдельной подложки у колонки номеров/знаков
+			},
+		},
+	},
+	overrides = function(colors)
+		local theme = colors.theme
+		return {
+			-- прозрачные плавающие окна, чтобы совпадали с прозрачным фоном
+			NormalFloat = { bg = "none" },
+			FloatBorder = { bg = "none" },
+			FloatTitle = { bg = "none" },
+			-- popup-меню автодополнения
+			Pmenu = { fg = theme.ui.shade0, bg = theme.ui.bg_p1 },
+			PmenuSel = { fg = "NONE", bg = theme.ui.bg_p2 },
+			PmenuSbar = { bg = theme.ui.bg_m1 },
+			PmenuThumb = { bg = theme.ui.bg_p2 },
+		}
+	end,
 })
-vim.cmd.colorscheme("solarized-osaka")
+vim.cmd.colorscheme("kanagawa-dragon")
 
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()

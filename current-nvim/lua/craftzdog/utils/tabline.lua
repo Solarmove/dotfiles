@@ -8,35 +8,35 @@ local TRUNCATE_TO = 17
 
 ---Setup highlight groups for the tabline
 function M.setup()
-	local ok, colors_mod = pcall(require, "solarized-osaka.colors")
+	local ok, colors_mod = pcall(require, "kanagawa.colors")
 	if not ok then
-		vim.notify("tabline: solarized-osaka.colors not found", vim.log.levels.WARN)
+		vim.notify("tabline: kanagawa.colors not found", vim.log.levels.WARN)
 		return
 	end
-	local colors = colors_mod.setup()
+	local p = colors_mod.setup({ theme = "dragon" }).palette
 
-	-- Active tab: yellow background, white text
+	-- Active tab: dragon yellow background, dark text
 	vim.api.nvim_set_hl(0, "TabLineActive", {
-		fg = colors.base4,
-		bg = colors.yellow,
+		fg = p.dragonBlack3,
+		bg = p.dragonYellow,
 		bold = true,
 	})
 
-	-- Inactive tab: base02 background, base0 text
+	-- Inactive tab: dark gray background, light text
 	vim.api.nvim_set_hl(0, "TabLineInactive", {
-		fg = colors.base0,
-		bg = colors.base02,
+		fg = p.dragonWhite,
+		bg = p.dragonBlack5,
 	})
 
 	-- Separator for active tab (yellow foreground, transparent background)
 	vim.api.nvim_set_hl(0, "TabLineSepActive", {
-		fg = colors.yellow,
+		fg = p.dragonYellow,
 		bg = "NONE",
 	})
 
-	-- Separator for inactive tab (base02 foreground, transparent background)
+	-- Separator for inactive tab (gray foreground, transparent background)
 	vim.api.nvim_set_hl(0, "TabLineSepInactive", {
-		fg = colors.base02,
+		fg = p.dragonBlack5,
 		bg = "NONE",
 	})
 

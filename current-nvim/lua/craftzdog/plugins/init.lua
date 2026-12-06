@@ -13,7 +13,7 @@ end
 
 add_plugins({
 	-- UI
-	{ src = gh("craftzdog/solarized-osaka.nvim") },
+	{ src = gh("rebelot/kanagawa.nvim") },
 	{ src = gh("nvim-mini/mini.icons") },
 	{ src = gh("folke/snacks.nvim") },
 	{ src = gh("folke/trouble.nvim") },

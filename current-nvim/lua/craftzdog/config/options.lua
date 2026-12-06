@@ -14,6 +14,16 @@ vim.opt.softtabstop = 2 -- Soft tab stop
 vim.opt.expandtab = true -- Use spaces instead of tabs
 vim.opt.smartindent = true -- Smart auto-indenting
 
+-- Python: indent inside brackets like ruff/black. Vim's default is two
+-- shiftwidths after `(`/`[`/`{` with the closing bracket on the content level;
+-- ruff then re-indented it on save, so lines looked misaligned while typing.
+vim.g.python_indent = {
+	open_paren = "shiftwidth()",
+	nested_paren = "shiftwidth()",
+	continue = "shiftwidth()",
+	closed_paren_align_last_line = false,
+}
+
 -- Search settings
 vim.opt.ignorecase = true -- Case insensitive search
 vim.opt.smartcase = true -- Case sensitive if uppercase in search
